@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+  body { margin:0; background:#e6d8bf; font-family:"Figtree",system-ui,sans-serif; color:#201e1d; }
+  * { box-sizing:border-box; }
+  a { color:#8c491a; text-underline-offset:3px; }
+  a:hover { color:#b2622d; }
+  ::-webkit-scrollbar { width:0; height:0; }
+</style>
+</helmet>
+
+<div style="display:flex; gap:34px; align-items:flex-start; padding:34px; justify-content:center; flex-wrap:wrap;">
+
+  <div style="display:flex; flex-direction:column; gap:14px; width:210px; position:sticky; top:34px;">
+    <div style="font-family:Caprasimo,serif; font-size:26px; line-height:1.05;">Kosh</div>
+    <div style="font-size:13px; color:#645c50; line-height:1.45;">Shared household money — UPI, cards, bank and cash in one ledger.</div>
+    <div style="height:1px; background:rgba(32,30,29,0.16);"></div>
+    <div style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a;">Screens</div>
+    <div style="display:flex; flex-direction:column; gap:4px;">
+      <button onClick="{{ goOnboard }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Onboarding</button>
+      <button onClick="{{ goHome }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Home</button>
+      <button onClick="{{ goFeed }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Transactions</button>
+      <button onClick="{{ goDetail }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Transaction detail</button>
+      <button onClick="{{ goInsights }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Insights</button>
+      <button onClick="{{ goCard }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Credit card + bill</button>
+      <button onClick="{{ goAdd }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Add transaction</button>
+      <button onClick="{{ goBudgets }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Budgets</button>
+      <button onClick="{{ goSubs }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Subscriptions</button>
+      <button onClick="{{ goSearch }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Search &amp; filters</button>
+      <button onClick="{{ goCats }}" style="text-align:left; font:inherit; font-size:13px; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:#201e1d; cursor:pointer;" style-hover="background:#ebddc5;">Categories</button>
+    </div>
+    <div style="height:1px; background:rgba(32,30,29,0.16);"></div>
+    <div style="font-size:12px; color:#645c50;">Showing <strong style="color:#8c491a;">{{ screenName }}</strong> — the prototype is live, tap through it.</div>
+  </div>
+
+  <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px" width="{{ 402 }}" height="{{ 874 }}">
+
+    <sc-if value="{{ isOnboard }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#402310; color:#f5ead8; padding:78px 26px 34px; display:flex; flex-direction:column;">
+        <div style="font-family:Caprasimo,serif; font-size:15px; letter-spacing:0.04em; opacity:0.7;">Kosh</div>
+        <h1 style="font-family:Caprasimo,serif; font-size:40px; line-height:1.06; margin:22px 0 12px; letter-spacing:-0.015em;">Every rupee the<br>household spends,<br>in one place.</h1>
+        <p style="font-size:15px; line-height:1.5; color:rgba(245,234,216,0.72); margin:0 0 26px;">Kosh reads payment alerts, links your accounts and lets either of you log cash. Nothing leaves the device unencrypted.</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <sc-for list="{{ perms }}" as="p" hint-placeholder-count="3">
+            <button onClick="{{ p.toggle }}" style="display:flex; gap:14px; align-items:flex-start; text-align:left; font:inherit; width:100%; padding:16px 18px; border-radius:24px; border:1px solid rgba(245,234,216,0.18); background:rgba(245,234,216,0.06); color:#f5ead8; cursor:pointer;" style-hover="background:rgba(245,234,216,0.12);">
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:15px; font-weight:700;">{{ p.title }}</div>
+                <div style="font-size:12.5px; line-height:1.45; color:rgba(245,234,216,0.62); margin-top:3px;">{{ p.body }}</div>
+              </div>
+              <div style="width:46px; height:28px; border-radius:999px; flex:none; margin-top:2px; display:flex; align-items:center; padding:3px; background:{{ p.trackBg }}; justify-content:{{ p.knobPos }};">
+                <div style="width:22px; height:22px; border-radius:999px; background:#f5ead8;"></div>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex:1; min-height:24px;"></div>
+        <div style="font-size:12px; color:rgba(245,234,216,0.5); margin-bottom:14px;">Aarav and Meera will both see the same ledger. You can hide any account later.</div>
+        <button onClick="{{ goHome }}" style="width:100%; font:inherit; font-family:Caprasimo,serif; font-size:16px; padding:17px; border:0; border-radius:999px; background:#f6a06b; color:#402310; cursor:pointer;" style-hover="background:#ffc6a5;">Set up the household</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="background:#402310; color:#f5ead8; padding:64px 22px 26px; border-radius:0 0 30px 30px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="display:flex;">
+              <div style="width:26px; height:26px; border-radius:999px; background:#d67f48; color:#402310; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;">A</div>
+              <div style="width:26px; height:26px; border-radius:999px; background:#8fa073; color:#272e1b; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-left:-8px; border:2px solid #402310;">M</div>
+            </div>
+            <div style="font-size:13px; color:rgba(245,234,216,0.72);">Sharma household · September</div>
+            <div style="flex:1;"></div>
+            <button onClick="{{ goSearch }}" style="width:34px; height:34px; border-radius:999px; border:1px solid rgba(245,234,216,0.2); background:transparent; color:#f5ead8; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="background:rgba(245,234,216,0.12);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            </button>
+          </div>
+          <div style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(245,234,216,0.55); margin-top:22px;">Spent so far</div>
+          <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
+            <div style="font-family:Caprasimo,serif; font-size:46px; line-height:1;">₹86,420</div>
+            <div style="font-size:13px; color:rgba(245,234,216,0.6);">of ₹1,20,000</div>
+          </div>
+          <div style="height:8px; border-radius:999px; background:rgba(245,234,216,0.16); margin-top:16px; overflow:hidden;">
+            <div style="width:72%; height:100%; border-radius:999px; background:#f6a06b;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:rgba(245,234,216,0.6); margin-top:8px;">
+            <span>72% used · 8 days left</span>
+            <span>₹4,197/day left</span>
+          </div>
+        </div>
+
+        <div style="padding:20px 22px 0;">
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin-bottom:10px;">Needs attention</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button onClick="{{ goCard }}" style="display:flex; gap:14px; align-items:center; text-align:left; font:inherit; width:100%; padding:16px; border:0; border-radius:26px; background:#ffe1d0; cursor:pointer;" style-hover="background:#ffc6a5;">
+              <div style="width:38px; height:38px; border-radius:999px; background:#8c491a; color:#fff2eb; display:flex; align-items:center; justify-content:center; flex:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M2 10h20"></path></svg>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:14.5px; font-weight:700; color:#402310;">HDFC Regalia bill due in 3 days</div>
+                <div style="font-size:12.5px; color:#8c491a; margin-top:2px;">₹28,940 · minimum ₹1,450 · 12 Sep</div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8c491a" stroke-width="2.75" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+            </button>
+            <button onClick="{{ goSubs }}" style="display:flex; gap:14px; align-items:center; text-align:left; font:inherit; width:100%; padding:16px; border:0; border-radius:26px; background:#e1eecc; cursor:pointer;" style-hover="background:#ccdbb2;">
+              <div style="width:38px; height:38px; border-radius:999px; background:#56633f; color:#f0fae1; display:flex; align-items:center; justify-content:center; flex:none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:14.5px; font-weight:700; color:#272e1b;">3 subscriptions look unused</div>
+                <div style="font-size:12.5px; color:#56633f; margin-top:2px;">₹1,847/month · no activity since June</div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56633f" stroke-width="2.75" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div style="padding:24px 0 0;">
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin:0 22px 10px;">Accounts</div>
+          <div style="display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding:0 22px 4px;">
+            <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="4">
+              <button onClick="{{ a.open }}" style="flex:none; width:148px; text-align:left; font:inherit; padding:15px; border:0; border-radius:24px; background:#ebddc5; cursor:pointer;" style-hover="background:#dcd3c4;">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <div style="width:30px; height:30px; border-radius:999px; background:{{ a.tint }}; color:{{ a.ink }}; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center;">{{ a.badge }}</div>
+                  <div style="font-size:10.5px; color:#82796a;">{{ a.tail }}</div>
+                </div>
+                <div style="font-size:13px; font-weight:600; margin-top:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ a.name }}</div>
+                <div style="font-family:Caprasimo,serif; font-size:19px; margin-top:2px; color:{{ a.amountInk }};">{{ a.amount }}</div>
+                <div style="font-size:11px; color:#645c50; margin-top:2px;">{{ a.note }}</div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="padding:24px 22px 0;">
+          <div style="display:flex; align-items:center; margin-bottom:10px;">
+            <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; flex:1;">Recent</div>
+            <button onClick="{{ goFeed }}" style="font:inherit; font-size:12.5px; color:#8c491a; background:transparent; border:0; padding:2px 4px; cursor:pointer; border-radius:999px;" style-hover="background:#ffe1d0;">See all</button>
+          </div>
+          <div style="background:#ebddc5; border-radius:26px; padding:6px 4px;">
+            <sc-for list="{{ recent }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.open }}" style="display:flex; gap:12px; align-items:center; width:100%; text-align:left; font:inherit; padding:11px 14px; border:0; background:transparent; border-radius:20px; cursor:pointer;" style-hover="background:#dcd3c4;">
+                <div style="width:36px; height:36px; border-radius:999px; flex:none; background:{{ t.tint }}; color:{{ t.ink }}; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;">{{ t.initial }}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ t.name }}</div>
+                  <div style="font-size:11.5px; color:#645c50; margin-top:1px;">{{ t.sub }}</div>
+                </div>
+                <div style="text-align:right; flex:none;">
+                  <div style="font-size:14.5px; font-weight:700; white-space:nowrap; color:{{ t.amountInk }};">{{ t.amount }}</div>
+                  <div style="font-size:11px; color:#82796a; margin-top:1px;">{{ t.who }}</div>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="padding:24px 22px 0;">
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin-bottom:10px;">Goal</div>
+          <div style="border-radius:26px; background:#56633f; color:#f0fae1; padding:20px;">
+            <div style="display:flex; align-items:baseline; gap:8px;">
+              <div style="font-family:Caprasimo,serif; font-size:19px;">Kerala, December</div>
+              <div style="flex:1;"></div>
+              <div style="font-size:12px; color:rgba(240,250,225,0.65);">43%</div>
+            </div>
+            <div style="height:7px; border-radius:999px; background:rgba(240,250,225,0.2); margin:14px 0 8px; overflow:hidden;">
+              <div style="width:43%; height:100%; border-radius:999px; background:#ccdbb2;"></div>
+            </div>
+            <div style="font-size:12.5px; color:rgba(240,250,225,0.7);">₹64,000 of ₹1,50,000 · ₹12,000 auto-swept on the 1st</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isFeed }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="position:sticky; top:0; z-index:5; background:#f5ead8; padding:62px 22px 12px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <h2 style="font-family:Caprasimo,serif; font-size:30px; margin:0; flex:1;">Transactions</h2>
+            <button onClick="{{ goSearch }}" style="width:34px; height:34px; border-radius:999px; border:1px solid rgba(32,30,29,0.16); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="background:#ebddc5;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#201e1d" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            </button>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:14px; overflow-x:auto; scrollbar-width:none;">
+            <sc-for list="{{ feedFilters }}" as="f" hint-placeholder-count="4">
+              <button onClick="{{ f.pick }}" style="flex:none; font:inherit; font-size:12.5px; white-space:nowrap; padding:7px 14px; border-radius:999px; border:1px solid {{ f.border }}; background:{{ f.bg }}; color:{{ f.ink }}; cursor:pointer;">{{ f.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:6px 22px 0; display:flex; flex-direction:column; gap:20px;">
+          <sc-for list="{{ feedGroups }}" as="g" hint-placeholder-count="3">
+            <div>
+              <div style="display:flex; align-items:baseline; margin-bottom:8px;">
+                <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; flex:1;">{{ g.day }}</div>
+                <div style="font-size:12px; color:#645c50;">{{ g.total }}</div>
+              </div>
+              <div style="background:#ebddc5; border-radius:26px; padding:6px 4px;">
+                <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="3">
+                  <button onClick="{{ t.open }}" style="display:flex; gap:12px; align-items:center; width:100%; text-align:left; font:inherit; padding:11px 14px; border:0; background:transparent; border-radius:20px; cursor:pointer;" style-hover="background:#dcd3c4;">
+                    <div style="width:36px; height:36px; border-radius:999px; flex:none; background:{{ t.tint }}; color:{{ t.ink }}; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;">{{ t.initial }}</div>
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ t.name }}</div>
+                      <div style="font-size:11.5px; color:#645c50; margin-top:1px;">{{ t.sub }}</div>
+                    </div>
+                    <div style="text-align:right; flex:none;">
+                      <div style="font-size:14.5px; font-weight:700; white-space:nowrap; color:{{ t.amountInk }};">{{ t.amount }}</div>
+                      <div style="font-size:11px; color:#82796a; margin-top:1px;">{{ t.who }}</div>
+                    </div>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="background:#ebddc5; padding:58px 22px 26px; border-radius:0 0 30px 30px;">
+          <button onClick="{{ back }}" style="display:flex; align-items:center; gap:6px; font:inherit; font-size:13px; background:transparent; border:0; padding:6px 10px 6px 6px; border-radius:999px; cursor:pointer; color:#645c50;" style-hover="background:#dcd3c4;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg>Back
+          </button>
+          <div style="display:flex; align-items:center; gap:14px; margin-top:18px;">
+            <div style="width:52px; height:52px; border-radius:999px; background:{{ txn.tint }}; color:{{ txn.ink }}; font-size:19px; font-weight:800; display:flex; align-items:center; justify-content:center;">{{ txn.initial }}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-family:Caprasimo,serif; font-size:24px; line-height:1.1;">{{ txn.name }}</div>
+              <div style="font-size:12.5px; color:#645c50; margin-top:3px;">{{ txn.stamp }}</div>
+            </div>
+          </div>
+          <div style="font-family:Caprasimo,serif; font-size:44px; margin-top:18px; color:{{ txn.amountInk }};">{{ txn.amount }}</div>
+        </div>
+        <div style="padding:20px 22px 0; display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#ebddc5; border-radius:26px; padding:4px 16px;">
+            <sc-for list="{{ txnRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid rgba(32,30,29,0.08);">
+                <div style="font-size:13px; color:#645c50; width:96px; flex:none;">{{ r.label }}</div>
+                <div style="flex:1; font-size:14px; font-weight:600; text-align:right;">{{ r.value }}</div>
+              </div>
+            </sc-for>
+            <div style="display:flex; align-items:center; gap:12px; padding:13px 0;">
+              <div style="font-size:13px; color:#645c50; flex:1;">Split with Meera</div>
+              <button onClick="{{ toggleSplit }}" style="width:46px; height:28px; border:0; border-radius:999px; padding:3px; cursor:pointer; display:flex; align-items:center; background:{{ splitTrack }}; justify-content:{{ splitPos }};">
+                <div style="width:22px; height:22px; border-radius:999px; background:#f5ead8; box-shadow:0 1px 2px rgba(46,43,37,0.3);"></div>
+              </button>
+            </div>
+          </div>
+          <sc-if value="{{ split }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#e1eecc; border-radius:26px; padding:16px 18px; font-size:13px; color:#3d472b;">Meera owes <strong>{{ txn.half }}</strong>. Settling on the 1st with the household transfer.</div>
+          </sc-if>
+          <div>
+            <div style="display:flex; align-items:center; margin:14px 0 10px;">
+              <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; flex:1;">Category</div>
+              <button onClick="{{ goCats }}" style="font:inherit; font-size:12.5px; color:#8c491a; background:transparent; border:0; padding:2px 6px; border-radius:999px; cursor:pointer;" style-hover="background:#ffe1d0;">Edit categories</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <sc-for list="{{ categoryChips }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.pick }}" style="flex:none; font:inherit; font-size:13px; white-space:nowrap; padding:8px 15px; border-radius:999px; border:1px solid {{ c.border }}; background:{{ c.bg }}; color:{{ c.ink }}; cursor:pointer;">{{ c.label }}</button>
+              </sc-for>
+              <button onClick="{{ goCats }}" style="flex:none; font:inherit; font-size:13px; white-space:nowrap; padding:8px 15px; border-radius:999px; border:1px dashed rgba(32,30,29,0.3); background:transparent; color:#645c50; cursor:pointer;" style-hover="background:#ebddc5;">+ New</button>
+            </div>
+          </div>
+          <div style="background:#ebddc5; border-radius:26px; padding:16px 18px; margin-top:6px;">
+            <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin-bottom:8px;">Note</div>
+            <input value="{{ note }}" onChange="{{ setNote }}" placeholder="Add a note for Meera" style="width:100%; font:inherit; font-size:14px; border:0; background:transparent; outline:none; color:#201e1d;">
+          </div>
+          <div style="display:flex; gap:10px; margin-top:6px;">
+            <button onClick="{{ goInsights }}" style="flex:1; font:inherit; font-size:13.5px; padding:14px; border-radius:999px; border:1px solid rgba(32,30,29,0.16); background:transparent; cursor:pointer;" style-hover="background:#ebddc5;">See category</button>
+            <button onClick="{{ back }}" style="flex:1; font:inherit; font-family:Caprasimo,serif; font-size:14.5px; padding:14px; border-radius:999px; border:0; background:#c67139; color:#f5ead8; cursor:pointer;" style-hover="background:#b2622d;">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isInsights }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="padding:62px 22px 0;">
+          <h2 style="font-family:Caprasimo,serif; font-size:30px; margin:0 0 14px;">Where it went</h2>
+          <div style="display:flex; gap:8px;">
+            <sc-for list="{{ months }}" as="m" hint-placeholder-count="3">
+              <button onClick="{{ m.pick }}" style="font:inherit; font-size:12.5px; white-space:nowrap; padding:7px 14px; border-radius:999px; border:1px solid {{ m.border }}; background:{{ m.bg }}; color:{{ m.ink }}; cursor:pointer;">{{ m.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex; align-items:center; gap:22px; margin-top:22px; background:#ebddc5; border-radius:28px; padding:22px;">
+            <div style="width:132px; height:132px; border-radius:999px; flex:none; background:{{ donut }}; display:flex; align-items:center; justify-content:center;">
+              <div style="width:88px; height:88px; border-radius:999px; background:#ebddc5; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <div style="font-family:Caprasimo,serif; font-size:19px;">₹86,420</div>
+                <div style="font-size:10.5px; color:#645c50;">this month</div>
+              </div>
+            </div>
+            <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:8px;">
+              <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div style="width:9px; height:9px; border-radius:999px; flex:none; background:{{ l.color }};"></div>
+                  <div style="font-size:12.5px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ l.label }}</div>
+                  <div style="font-size:12.5px; font-weight:700;">{{ l.pct }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#ffe1d0; border-radius:24px; padding:16px 18px; margin-top:12px; font-size:13px; line-height:1.5; color:#402310;">Eating out is up <strong>₹4,120</strong> on August — mostly weekend Swiggy orders on Aarav's Regalia.</div>
+        </div>
+        <div style="padding:22px 22px 0;">
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin-bottom:10px;">By category</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <sc-for list="{{ categoryStats }}" as="c" hint-placeholder-count="5">
+              <button onClick="{{ goBudgets }}" style="width:100%; text-align:left; font:inherit; background:#ebddc5; border:0; border-radius:24px; padding:15px 17px; cursor:pointer;" style-hover="background:#dcd3c4;">
+                <div style="display:flex; align-items:baseline; gap:10px;">
+                  <div style="font-size:14px; font-weight:600; flex:1;">{{ c.label }}</div>
+                  <div style="font-size:14px; font-weight:700;">{{ c.amount }}</div>
+                </div>
+                <div style="height:7px; border-radius:999px; background:rgba(32,30,29,0.1); margin:10px 0 6px; overflow:hidden;">
+                  <div style="height:100%; border-radius:999px; width:{{ c.width }}; background:{{ c.color }};"></div>
+                </div>
+                <div style="font-size:11.5px; color:#645c50;">{{ c.delta }}</div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="padding:58px 22px 0;">
+          <button onClick="{{ back }}" style="display:flex; align-items:center; gap:6px; font:inherit; font-size:13px; background:transparent; border:0; padding:6px 10px 6px 6px; border-radius:999px; cursor:pointer; color:#645c50;" style-hover="background:#ebddc5;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg>Back
+          </button>
+          <div style="margin-top:14px; border-radius:28px; background:#402310; color:#f5ead8; padding:22px; position:relative; overflow:hidden;">
+            <div style="position:absolute; right:-46px; top:-46px; width:170px; height:170px; border-radius:999px; background:rgba(246,160,107,0.16);"></div>
+            <div style="position:relative;">
+              <div style="font-size:12px; color:rgba(245,234,216,0.6);">HDFC Regalia · Aarav</div>
+              <div style="font-family:Caprasimo,serif; font-size:20px; margin-top:14px; letter-spacing:0.08em;">•••• •••• •••• 4417</div>
+              <div style="display:flex; gap:26px; margin-top:18px;">
+                <div>
+                  <div style="font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(245,234,216,0.5);">Current bill</div>
+                  <div style="font-family:Caprasimo,serif; font-size:26px; margin-top:2px;">₹28,940</div>
+                </div>
+                <div>
+                  <div style="font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(245,234,216,0.5);">Due</div>
+                  <div style="font-family:Caprasimo,serif; font-size:26px; margin-top:2px;">12 Sep</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#ebddc5; border-radius:26px; padding:18px; margin-top:12px;">
+            <div style="display:flex; align-items:baseline;">
+              <div style="font-size:13px; color:#645c50; flex:1;">Credit used</div>
+              <div style="font-size:13px; font-weight:700;">₹28,940 of ₹2,00,000</div>
+            </div>
+            <div style="height:8px; border-radius:999px; background:rgba(32,30,29,0.1); margin:12px 0 8px; overflow:hidden;">
+              <div style="width:14.5%; height:100%; border-radius:999px; background:#7a8a5e;"></div>
+            </div>
+            <div style="font-size:12px; color:#56633f;">14.5% utilisation — healthy. Keep it under 30% before the statement date.</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button onClick="{{ payBill }}" style="flex:2; font:inherit; font-family:Caprasimo,serif; font-size:15px; padding:16px; border:0; border-radius:999px; background:#c67139; color:#f5ead8; cursor:pointer;" style-hover="background:#b2622d;">{{ payLabel }}</button>
+            <button onClick="{{ goSubs }}" style="flex:1; font:inherit; font-size:13.5px; padding:16px; border-radius:999px; border:1px solid rgba(32,30,29,0.16); background:transparent; cursor:pointer;" style-hover="background:#ebddc5;">Autopay</button>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <div style="flex:1; background:#ebddc5; border-radius:24px; padding:15px;">
+              <div style="font-size:11px; color:#645c50;">Statement date</div>
+              <div style="font-family:Caprasimo,serif; font-size:18px; margin-top:3px;">28 Sep</div>
+            </div>
+            <div style="flex:1; background:#ebddc5; border-radius:24px; padding:15px;">
+              <div style="font-size:11px; color:#645c50;">Reward points</div>
+              <div style="font-family:Caprasimo,serif; font-size:18px; margin-top:3px;">14,206</div>
+            </div>
+          </div>
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin:22px 0 10px;">On this card</div>
+          <div style="background:#ebddc5; border-radius:26px; padding:6px 4px;">
+            <sc-for list="{{ cardTxns }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.open }}" style="display:flex; gap:12px; align-items:center; width:100%; text-align:left; font:inherit; padding:11px 14px; border:0; background:transparent; border-radius:20px; cursor:pointer;" style-hover="background:#dcd3c4;">
+                <div style="width:36px; height:36px; border-radius:999px; flex:none; background:{{ t.tint }}; color:{{ t.ink }}; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;">{{ t.initial }}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:14px; font-weight:600;">{{ t.name }}</div>
+                  <div style="font-size:11.5px; color:#645c50; margin-top:1px;">{{ t.sub }}</div>
+                </div>
+                <div style="font-size:14.5px; font-weight:700; white-space:nowrap; flex:none;">{{ t.amount }}</div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; display:flex; flex-direction:column; padding-bottom:104px;">
+        <div style="padding:58px 22px 0;">
+          <div style="display:flex; align-items:center;">
+            <button onClick="{{ back }}" style="font:inherit; font-size:13px; background:transparent; border:0; padding:6px 10px; border-radius:999px; cursor:pointer; color:#645c50; margin-left:-10px;" style-hover="background:#ebddc5;">Cancel</button>
+            <div style="flex:1;"></div>
+            <div style="display:flex; background:#ebddc5; border-radius:999px; padding:3px;">
+              <sc-for list="{{ addKinds }}" as="k" hint-placeholder-count="2">
+                <button onClick="{{ k.pick }}" style="font:inherit; font-size:12.5px; padding:7px 16px; border:0; border-radius:999px; cursor:pointer; background:{{ k.bg }}; color:{{ k.ink }};">{{ k.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:26px;">
+            <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a;">{{ addKindLabel }}</div>
+            <div style="font-family:Caprasimo,serif; font-size:56px; line-height:1.1; margin-top:6px; color:{{ addInk }};">{{ addAmount }}</div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:22px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px;">
+            <sc-for list="{{ addCats }}" as="c" hint-placeholder-count="5">
+              <button onClick="{{ c.pick }}" style="flex:none; font:inherit; font-size:13px; white-space:nowrap; padding:8px 15px; border-radius:999px; border:1px solid {{ c.border }}; background:{{ c.bg }}; color:{{ c.ink }}; cursor:pointer;">{{ c.label }}</button>
+            </sc-for>
+            <button onClick="{{ goCats }}" style="flex:none; font:inherit; font-size:13px; white-space:nowrap; padding:8px 15px; border-radius:999px; border:1px dashed rgba(32,30,29,0.3); background:transparent; color:#645c50; cursor:pointer;" style-hover="background:#ebddc5;">+ New</button>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <sc-for list="{{ addSources }}" as="s" hint-placeholder-count="3">
+              <button onClick="{{ s.pick }}" style="flex:1; font:inherit; font-size:12.5px; padding:12px 6px; border-radius:20px; border:1px solid {{ s.border }}; background:{{ s.bg }}; color:{{ s.ink }}; cursor:pointer;">{{ s.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1; min-height:16px;"></div>
+        <div style="padding:0 14px;">
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+            <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+              <button onClick="{{ k.press }}" style="font:inherit; font-family:Caprasimo,serif; font-size:24px; padding:16px 0; border:0; border-radius:24px; background:#ebddc5; cursor:pointer;" style-hover="background:#dcd3c4;">{{ k.label }}</button>
+            </sc-for>
+          </div>
+          <button onClick="{{ saveAdd }}" style="width:100%; font:inherit; font-family:Caprasimo,serif; font-size:16px; padding:17px; margin-top:12px; border:0; border-radius:999px; background:#c67139; color:#f5ead8; cursor:pointer;" style-hover="background:#b2622d;">{{ addCta }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isBudgets }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="padding:62px 22px 0;">
+          <h2 style="font-family:Caprasimo,serif; font-size:30px; margin:0 0 4px;">Budgets</h2>
+          <p style="font-size:13px; color:#645c50; margin:0 0 18px;">Shared caps. Both of you get a nudge at 80%.</p>
+          <div style="background:#402310; color:#f5ead8; border-radius:28px; padding:22px;">
+            <div style="display:flex; align-items:baseline; gap:10px;">
+              <div style="font-family:Caprasimo,serif; font-size:34px;">₹33,580</div>
+              <div style="font-size:13px; color:rgba(245,234,216,0.6);">left of ₹1,20,000</div>
+            </div>
+            <div style="height:8px; border-radius:999px; background:rgba(245,234,216,0.16); margin:16px 0 8px; overflow:hidden;">
+              <div style="width:72%; height:100%; border-radius:999px; background:#f6a06b;"></div>
+            </div>
+            <div style="font-size:12px; color:rgba(245,234,216,0.6);">On pace to finish September ₹6,300 under.</div>
+          </div>
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin:22px 0 10px;">Envelopes</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ budgets }}" as="b" hint-placeholder-count="5">
+              <div style="background:#ebddc5; border-radius:24px; padding:16px 17px;">
+                <div style="display:flex; align-items:baseline; gap:10px;">
+                  <div style="font-size:14.5px; font-weight:600; flex:1;">{{ b.label }}</div>
+                  <div style="font-size:13px; color:{{ b.ink }}; font-weight:700;">{{ b.status }}</div>
+                </div>
+                <div style="height:7px; border-radius:999px; background:rgba(32,30,29,0.1); margin:10px 0 8px; overflow:hidden;">
+                  <div style="height:100%; border-radius:999px; width:{{ b.width }}; background:{{ b.color }};"></div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div style="font-size:11.5px; color:#645c50; flex:1;">{{ b.spent }}</div>
+                  <button onClick="{{ b.less }}" style="width:30px; height:30px; border-radius:999px; border:1px solid rgba(32,30,29,0.16); background:transparent; font:inherit; font-size:16px; line-height:1; cursor:pointer;" style-hover="background:#dcd3c4;">−</button>
+                  <button onClick="{{ b.more }}" style="width:30px; height:30px; border-radius:999px; border:1px solid rgba(32,30,29,0.16); background:transparent; font:inherit; font-size:16px; line-height:1; cursor:pointer;" style-hover="background:#dcd3c4;">+</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSubs }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="padding:62px 22px 0;">
+          <h2 style="font-family:Caprasimo,serif; font-size:30px; margin:0 0 4px;">Recurring</h2>
+          <p style="font-size:13px; color:#645c50; margin:0 0 18px;">₹4,268 a month across both cards and one UPI mandate.</p>
+          <div style="background:#e1eecc; border-radius:26px; padding:18px; color:#272e1b;">
+            <div style="font-size:13.5px; line-height:1.5;">Three of these haven't been opened since June. Cancelling them frees <strong>₹1,847</strong> a month — that's the Kerala goal three weeks earlier.</div>
+            <button onClick="{{ goInsights }}" style="font:inherit; font-size:13px; margin-top:12px; padding:9px 16px; border:0; border-radius:999px; background:#56633f; color:#f0fae1; cursor:pointer;" style-hover="background:#3d472b;">Review the three</button>
+          </div>
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin:22px 0 10px;">All subscriptions</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ subs }}" as="s" hint-placeholder-count="6">
+              <div style="display:flex; align-items:center; gap:13px; background:#ebddc5; border-radius:22px; padding:13px 16px;">
+                <div style="width:36px; height:36px; border-radius:999px; flex:none; background:{{ s.tint }}; color:{{ s.ink }}; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;">{{ s.initial }}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:14px; font-weight:600;">{{ s.name }}</div>
+                  <div style="font-size:11.5px; color:#645c50; margin-top:1px;">{{ s.sub }}</div>
+                </div>
+                <div style="text-align:right; flex:none;">
+                  <div style="font-size:14px; font-weight:700;">{{ s.amount }}</div>
+                  <button onClick="{{ s.toggle }}" style="font:inherit; font-size:11px; margin-top:3px; padding:3px 10px; border-radius:999px; border:0; cursor:pointer; background:{{ s.stateBg }}; color:{{ s.stateInk }};">{{ s.state }}</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="padding:58px 22px 0;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="flex:1; display:flex; align-items:center; gap:9px; background:#ebddc5; border-radius:999px; padding:11px 16px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#645c50" stroke-width="2.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+              <input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Merchant, amount or note" style="flex:1; min-width:0; font:inherit; font-size:14px; border:0; background:transparent; outline:none; color:#201e1d;">
+            </div>
+            <button onClick="{{ back }}" style="font:inherit; font-size:13px; background:transparent; border:0; padding:8px; border-radius:999px; cursor:pointer; color:#8c491a;" style-hover="background:#ffe1d0;">Done</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:14px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px;">
+            <sc-for list="{{ searchFilters }}" as="f" hint-placeholder-count="4">
+              <button onClick="{{ f.pick }}" style="flex:none; font:inherit; font-size:12.5px; white-space:nowrap; padding:7px 14px; border-radius:999px; border:1px solid {{ f.border }}; background:{{ f.bg }}; color:{{ f.ink }}; cursor:pointer;">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex; align-items:baseline; margin:22px 0 10px;">
+            <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; flex:1;">{{ resultsLabel }}</div>
+            <div style="font-size:12px; color:#645c50;">{{ resultsTotal }}</div>
+          </div>
+          <div style="background:#ebddc5; border-radius:26px; padding:6px 4px;">
+            <sc-for list="{{ results }}" as="t" hint-placeholder-count="5">
+              <button onClick="{{ t.open }}" style="display:flex; gap:12px; align-items:center; width:100%; text-align:left; font:inherit; padding:11px 14px; border:0; background:transparent; border-radius:20px; cursor:pointer;" style-hover="background:#dcd3c4;">
+                <div style="width:36px; height:36px; border-radius:999px; flex:none; background:{{ t.tint }}; color:{{ t.ink }}; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;">{{ t.initial }}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:14px; font-weight:600;">{{ t.name }}</div>
+                  <div style="font-size:11.5px; color:#645c50; margin-top:1px;">{{ t.sub }}</div>
+                </div>
+                <div style="font-size:14.5px; font-weight:700; white-space:nowrap; color:{{ t.amountInk }};">{{ t.amount }}</div>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center; padding:34px 20px; font-size:13.5px; color:#645c50;">Nothing matches “{{ query }}”. Try a merchant name or an amount like 1200.</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isCats }}" hint-placeholder-val="{{ false }}">
+      <div style="min-height:874px; background:#f5ead8; padding-bottom:104px;">
+        <div style="padding:58px 22px 0;">
+          <button onClick="{{ back }}" style="display:flex; align-items:center; gap:6px; font:inherit; font-size:13px; background:transparent; border:0; padding:6px 10px 6px 6px; border-radius:999px; cursor:pointer; color:#645c50; margin-left:-6px;" style-hover="background:#ebddc5;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg>Back
+          </button>
+          <h2 style="font-family:Caprasimo,serif; font-size:30px; margin:14px 0 4px;">Categories</h2>
+          <p style="font-size:13px; color:#645c50; margin:0 0 18px;">Rename, recolour or retire a category. Both of you see the same set; retired ones stay on old transactions.</p>
+
+          <div style="background:#ebddc5; border-radius:26px; padding:18px;">
+            <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin-bottom:10px;">New category</div>
+            <div style="display:flex; gap:9px; align-items:center;">
+              <input value="{{ newCat }}" onChange="{{ setNewCat }}" placeholder="e.g. Kids &amp; school" style="flex:1; min-width:0; font:inherit; font-size:14px; padding:10px 15px; border:1px solid rgba(32,30,29,0.16); border-radius:999px; background:#f5ead8; outline:none; color:#201e1d;">
+              <button onClick="{{ addCat }}" style="font:inherit; font-family:Caprasimo,serif; font-size:14px; padding:11px 18px; border:0; border-radius:999px; background:#c67139; color:#f5ead8; cursor:pointer;" style-hover="background:#b2622d;">Add</button>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:12px; align-items:center;">
+              <div style="font-size:12px; color:#645c50; margin-right:2px;">Colour</div>
+              <sc-for list="{{ swatches }}" as="w" hint-placeholder-count="6">
+                <button onClick="{{ w.pick }}" title="{{ w.name }}" style="width:26px; height:26px; border-radius:999px; cursor:pointer; background:{{ w.color }}; border:2px solid {{ w.ring }};"></button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#82796a; margin:22px 0 10px;">{{ catCount }}</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ catList }}" as="c" hint-placeholder-count="6">
+              <div style="display:flex; align-items:center; gap:11px; background:#ebddc5; border-radius:22px; padding:11px 14px;">
+                <button onClick="{{ c.cycle }}" title="Change colour" style="width:30px; height:30px; border-radius:999px; flex:none; border:0; cursor:pointer; background:{{ c.color }};"></button>
+                <input value="{{ c.name }}" onChange="{{ c.rename }}" style="flex:1; min-width:0; font:inherit; font-size:14.5px; font-weight:600; border:0; background:transparent; outline:none; color:#201e1d; padding:4px 0;">
+                <div style="font-size:11.5px; color:#645c50; white-space:nowrap;">{{ c.usage }}</div>
+                <button onClick="{{ c.remove }}" title="Retire" style="width:30px; height:30px; border-radius:999px; flex:none; border:1px solid rgba(32,30,29,0.16); background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#645c50;" style-hover="background:#ffe1d0; color:#8c491a;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M5 7h14"></path><path d="M9 7V5h6v2"></path><path d="M7 7l1 12h8l1-12"></path></svg>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:12px; color:#645c50; margin-top:14px;">Tip: rename a category and every past transaction updates with it.</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+      <div style="position:sticky; bottom:0; z-index:20; margin-top:-72px; padding:0 16px 22px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; background:#402310; border-radius:999px; padding:9px 12px; box-shadow:0 12px 32px rgba(46,43,37,0.28);">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+            <button onClick="{{ t.pick }}" title="{{ t.label }}" style="width:52px; height:44px; border:0; border-radius:999px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; background:{{ t.bg }}; color:{{ t.ink }};">
+              <div style="width:18px; height:18px;">{{ t.icon }}</div>
+              <div style="font-size:9px; letter-spacing:0.02em;">{{ t.label }}</div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+  </x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:720,&quot;height&quot;:960}}">
+const TINTS = {
+  food: ['#ffe1d0', '#8c491a'], travel: ['#e1eecc', '#3d472b'], home: ['#dcd3c4', '#474238'],
+  shop: ['#ffc6a5', '#643312'], bills: ['#ccdbb2', '#272e1b'], in: ['#e1eecc', '#3d472b'],
+};
+const money = (n) => '₹' + Math.abs(n).toLocaleString('en-IN');
+
+const TXNS = [
+  { id: 1, name: 'Swiggy', cat: 'Eating out', amt: -742, src: 'UPI · PhonePe', who: 'Aarav', day: 'Today', time: '1:24 pm', k: 'food' },
+  { id: 2, name: 'BluSmart', cat: 'Transport', amt: -318, src: 'UPI · GPay', who: 'Meera', day: 'Today', time: '9:48 am', k: 'travel' },
+  { id: 3, name: 'Salary — Meera', cat: 'Income', amt: 142000, src: 'HDFC Savings', who: 'Meera', day: 'Today', time: '6:02 am', k: 'in' },
+  { id: 4, name: 'Big Basket', cat: 'Groceries', amt: -3184, src: 'HDFC Regalia', who: 'Aarav', day: 'Yesterday', time: '7:12 pm', k: 'home' },
+  { id: 5, name: 'Nykaa', cat: 'Shopping', amt: -2249, src: 'ICICI Amazon Pay', who: 'Meera', day: 'Yesterday', time: '4:33 pm', k: 'shop' },
+  { id: 6, name: 'Auto to office', cat: 'Transport', amt: -60, src: 'Cash', who: 'Aarav', day: 'Yesterday', time: '9:15 am', k: 'travel' },
+  { id: 7, name: 'Airtel Fibre', cat: 'Bills', amt: -1499, src: 'UPI mandate', who: 'Household', day: 'Sun, 6 Sep', time: '11:00 am', k: 'bills' },
+  { id: 8, name: 'Third Wave Coffee', cat: 'Eating out', amt: -430, src: 'HDFC Regalia', who: 'Meera', day: 'Sun, 6 Sep', time: '10:12 am', k: 'food' },
+  { id: 9, name: 'Maid — September', cat: 'Home', amt: -6000, src: 'Cash', who: 'Household', day: 'Sun, 6 Sep', time: '8:40 am', k: 'home' },
+  { id: 10, name: 'IndiGo 6E-2314', cat: 'Travel', amt: -11480, src: 'HDFC Regalia', who: 'Aarav', day: 'Sat, 5 Sep', time: '9:02 pm', k: 'travel' },
+];
+
+class Component extends DCLogic {
+  state = {
+    screen: 'home', prev: 'home', txnId: 1, split: true, note: '',
+    query: '', searchFilter: 'All', feedFilter: 'Everyone', month: 'Sep',
+    cat: 'Eating out', perms: [true, true, false], paid: false,
+    addKind: 'Spent', addAmount: '0', addCat: 'Groceries', addSrc: 'Cash',
+    budgets: [12000, 18000, 9000, 6000, 25000], subs: {},
+    newCat: '', newColor: '#c67139',
+    cats: [
+      { id: 1, name: 'Eating out', color: '#c67139' }, { id: 2, name: 'Groceries', color: '#d67f48' },
+      { id: 3, name: 'Transport', color: '#7a8a5e' }, { id: 4, name: 'Shopping', color: '#aebf92' },
+      { id: 5, name: 'Bills', color: '#8c491a' }, { id: 6, name: 'Travel', color: '#8fa073' },
+    ],
+  };
+
+  static PALETTE = ['#c67139', '#8c491a', '#d67f48', '#7a8a5e', '#8fa073', '#a19786'];
+
+  go = (s) => this.setState((st) => ({ prev: st.screen, screen: s }));
+
+  row = (t) => ({
+    ...t, initial: t.name[0], tint: TINTS[t.k][0], ink: TINTS[t.k][1],
+    amount: (t.amt > 0 ? '+' : '') + money(t.amt),
+    amountInk: t.amt > 0 ? '#56633f' : '#201e1d',
+    sub: t.cat + ' · ' + t.src, who: t.who,
+    open: () => this.setState((st) => ({ prev: st.screen, screen: 'detail', txnId: t.id, cat: t.cat })),
+  });
+
+  chip = (label, on) => ({
+    label, bg: on ? '#c67139' : 'transparent', ink: on ? '#f5ead8' : '#201e1d',
+    border: on ? '#c67139' : 'rgba(32,30,29,0.16)',
+  });
+
+  icon = (d) => React.createElement('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.75, strokeLinecap: 'round', strokeLinejoin: 'round' },
+    d.map((p, i) => React.createElement('path', { key: i, d: p })));
+
+  renderVals() {
+    const s = this.state;
+    const t = TXNS.find((x) => x.id === s.txnId) || TXNS[0];
+    const NAMES = { onboard: 'Onboarding', home: 'Home', feed: 'Transactions', detail: 'Transaction detail', insights: 'Insights', card: 'Credit card', add: 'Add transaction', budgets: 'Budgets', subs: 'Subscriptions', search: 'Search', cats: 'Categories' };
+    const PAL = Component.PALETTE;
+
+    const feed = TXNS.filter((x) => s.feedFilter === 'Everyone' || (s.feedFilter === 'Cash only' ? x.src === 'Cash' : x.who === s.feedFilter));
+    const days = [...new Set(feed.map((x) => x.day))];
+    const q = s.query.trim().toLowerCase();
+    const matches = TXNS.filter((x) => {
+      const f = s.searchFilter === 'All' || (s.searchFilter === 'Cards' && x.src.includes('Regalia')) ||
+        (s.searchFilter === 'UPI' && x.src.startsWith('UPI')) || (s.searchFilter === 'Cash' && x.src === 'Cash') ||
+        (s.searchFilter === 'Over ₹1,000' && Math.abs(x.amt) > 1000);
+      const m = !q || x.name.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q) || String(Math.abs(x.amt)).includes(q);
+      return f && m;
+    });
+    const resTotal = matches.filter((x) => x.amt < 0).reduce((a, b) => a + b.amt, 0);
+
+    const budgetMeta = [
+      ['Groceries', 9840, '#c67139'], ['Eating out', 16220, '#d67f48'], ['Transport', 4180, '#7a8a5e'],
+      ['Subscriptions', 4268, '#8fa073'], ['Home & bills', 21500, '#8c491a'],
+    ];
+
+    const subsList = [
+      ['Netflix Premium', 'Renews tomorrow · Regalia', 649, 'Active', true],
+      ['Spotify Family', '14 Sep · UPI mandate', 179, 'Active', true],
+      ['Amazon Prime', '22 Sep · Amazon Pay card', 1499, 'Active', true],
+      ['Cult.fit Elite', 'Unused since June · Regalia', 1250, 'Unused', false],
+      ['Adobe Photoshop', 'Unused since June · Regalia', 490, 'Unused', false],
+      ['Audible', 'Unused since June · Amazon Pay', 107, 'Unused', false],
+    ];
+
+    const tabDefs = [
+      ['Home', 'home', ['M4 11l8-7 8 7', 'M6 10v9h12v-9']],
+      ['Feed', 'feed', ['M4 7h16', 'M4 12h16', 'M4 17h10']],
+      ['Add', 'add', ['M12 5v14', 'M5 12h14']],
+      ['Trends', 'insights', ['M4 18l5-6 4 3 7-8']],
+      ['Cards', 'card', ['M2 7h20v11H2z', 'M2 11h20']],
+    ];
+
+    return {
+      screenName: NAMES[s.screen], showTabs: s.screen !== 'onboard' && s.screen !== 'add',
+      isOnboard: s.screen === 'onboard', isHome: s.screen === 'home', isFeed: s.screen === 'feed',
+      isDetail: s.screen === 'detail', isInsights: s.screen === 'insights', isCard: s.screen === 'card',
+      isAdd: s.screen === 'add', isBudgets: s.screen === 'budgets', isSubs: s.screen === 'subs', isSearch: s.screen === 'search',
+      isCats: s.screen === 'cats', goCats: () => this.go('cats'),
+      newCat: s.newCat, setNewCat: (e) => this.setState({ newCat: e.target.value }),
+      addCat: () => this.setState((st) => (st.newCat.trim() ? {
+        cats: [...st.cats, { id: Date.now(), name: st.newCat.trim(), color: st.newColor }], newCat: '',
+      } : {})),
+      swatches: PAL.map((color) => ({
+        color, name: color, ring: s.newColor === color ? '#201e1d' : 'transparent',
+        pick: () => this.setState({ newColor: color }),
+      })),
+      catCount: s.cats.length + ' categories',
+      catList: s.cats.map((c, i) => ({
+        name: c.name, color: c.color,
+        usage: TXNS.filter((x) => x.cat === c.name).length + ' used',
+        rename: (e) => { const v = e.target.value; this.setState((st) => ({ cats: st.cats.map((x, j) => (j === i ? { ...x, name: v } : x)) })); },
+        cycle: () => this.setState((st) => ({ cats: st.cats.map((x, j) => (j === i ? { ...x, color: PAL[(PAL.indexOf(x.color) + 1) % PAL.length] } : x)) })),
+        remove: () => this.setState((st) => ({ cats: st.cats.filter((x, j) => j !== i) })),
+      })),
+      goOnboard: () => this.go('onboard'), goHome: () => this.go('home'), goFeed: () => this.go('feed'),
+      goDetail: () => this.go('detail'), goInsights: () => this.go('insights'), goCard: () => this.go('card'),
+      goAdd: () => this.go('add'), goBudgets: () => this.go('budgets'), goSubs: () => this.go('subs'),
+      goSearch: () => this.go('search'), back: () => this.setState((st) => ({ screen: st.prev === st.screen ? 'home' : st.prev })),
+
+      perms: [
+        ['Read payment SMS', 'Bank and UPI alerts are parsed on your phone to build the ledger automatically.'],
+        ['Link accounts securely', 'Read-only balances for HDFC, ICICI and your UPI handles via Account Aggregator.'],
+        ['Daily 9 pm recap', 'One notification a night with what the household spent.'],
+      ].map(([title, body], i) => ({
+        title, body, on: s.perms[i],
+        trackBg: s.perms[i] ? '#f6a06b' : 'rgba(245,234,216,0.22)',
+        knobPos: s.perms[i] ? 'flex-end' : 'flex-start',
+        toggle: () => this.setState((st) => ({ perms: st.perms.map((v, j) => (j === i ? !v : v)) })),
+      })),
+
+      accounts: [
+        { name: 'UPI · GPay', badge: 'U', tail: '@okhdfc', amount: '₹12,430', note: 'Spent this month', tint: '#ffe1d0', ink: '#8c491a', amountInk: '#201e1d', open: () => this.go('feed') },
+        { name: 'HDFC Regalia', badge: 'R', tail: '4417', amount: '₹28,940', note: 'Due 12 Sep', tint: '#ffc6a5', ink: '#643312', amountInk: '#8c491a', open: () => this.go('card') },
+        { name: 'Amazon Pay ICICI', badge: 'A', tail: '9032', amount: '₹13,380', note: 'Due 18 Sep', tint: '#e1eecc', ink: '#3d472b', amountInk: '#201e1d', open: () => this.go('card') },
+        { name: 'HDFC Savings', badge: 'S', tail: '2210', amount: '₹2,84,110', note: 'Balance', tint: '#dcd3c4', ink: '#474238', amountInk: '#56633f', open: () => this.go('feed') },
+        { name: 'Cash', badge: '₹', tail: 'wallet', amount: '₹3,240', note: 'Logged by hand', tint: '#ebddc5', ink: '#645c50', amountInk: '#201e1d', open: () => this.go('add') },
+      ],
+
+      recent: TXNS.slice(0, 4).map(this.row),
+      feedFilters: ['Everyone', 'Aarav', 'Meera', 'Cash only'].map((l) => ({
+        ...this.chip(l, s.feedFilter === l), pick: () => this.setState({ feedFilter: l }),
+      })),
+      feedGroups: days.map((d) => {
+        const items = feed.filter((x) => x.day === d);
+        const tot = items.filter((x) => x.amt < 0).reduce((a, b) => a + b.amt, 0);
+        return { day: d, total: money(tot) + ' out', items: items.map(this.row) };
+      }),
+
+      txn: { ...this.row(t), stamp: t.day + ', ' + t.time, half: money(Math.round(Math.abs(t.amt) / 2)) },
+      txnRows: [
+        { label: 'Paid with', value: t.src }, { label: 'Paid by', value: t.who },
+        { label: 'Reference', value: 'UPI/4471' + t.id + '90' }, { label: 'Budget', value: s.cat },
+      ],
+      split: s.split, splitTrack: s.split ? '#7a8a5e' : 'rgba(32,30,29,0.18)', splitPos: s.split ? 'flex-end' : 'flex-start',
+      toggleSplit: () => this.setState((st) => ({ split: !st.split })),
+      note: s.note, setNote: (e) => this.setState({ note: e.target.value }),
+      categoryChips: s.cats.map((c) => ({
+        ...this.chip(c.name, s.cat === c.name), pick: () => this.setState({ cat: c.name }),
+      })),
+
+      months: ['Jul', 'Aug', 'Sep'].map((l) => ({ ...this.chip(l, s.month === l), pick: () => this.setState({ month: l }) })),
+      donut: 'conic-gradient(#8c491a 0 25%, #c67139 25% 44%, #d67f48 44% 58%, #7a8a5e 58% 76%, #aebf92 76% 88%, #dcd3c4 88% 100%)',
+      legend: [
+        { label: 'Home & bills', pct: '25%', color: '#8c491a' }, { label: 'Eating out', pct: '19%', color: '#c67139' },
+        { label: 'Groceries', pct: '14%', color: '#d67f48' }, { label: 'Travel', pct: '18%', color: '#7a8a5e' },
+        { label: 'Shopping', pct: '12%', color: '#aebf92' }, { label: 'Everything else', pct: '12%', color: '#dcd3c4' },
+      ],
+      categoryStats: [
+        { label: 'Home & bills', amount: '₹21,500', width: '100%', color: '#8c491a', delta: 'Flat on August' },
+        { label: 'Eating out', amount: '₹16,220', width: '75%', color: '#c67139', delta: '↑ ₹4,120 — 14 orders, 9 on weekends' },
+        { label: 'Travel', amount: '₹15,480', width: '72%', color: '#7a8a5e', delta: 'Kerala flights booked early' },
+        { label: 'Groceries', amount: '₹9,840', width: '46%', color: '#d67f48', delta: '↓ ₹1,260 on August' },
+        { label: 'Shopping', amount: '₹10,110', width: '47%', color: '#aebf92', delta: '↑ ₹900 — mostly Nykaa' },
+      ],
+
+      cardTxns: TXNS.filter((x) => x.src === 'HDFC Regalia').map(this.row),
+      payBill: () => this.setState({ paid: true }),
+      payLabel: s.paid ? 'Payment scheduled ✓' : 'Pay ₹28,940 now',
+
+      addKinds: ['Spent', 'Received'].map((l) => ({
+        label: l, bg: s.addKind === l ? '#402310' : 'transparent', ink: s.addKind === l ? '#f5ead8' : '#645c50',
+        pick: () => this.setState({ addKind: l }),
+      })),
+      addKindLabel: s.addKind === 'Spent' ? 'Cash spent' : 'Cash received',
+      addAmount: '₹' + (s.addAmount === '0' ? '0' : Number(s.addAmount).toLocaleString('en-IN')),
+      addInk: s.addKind === 'Spent' ? '#201e1d' : '#56633f',
+      addCats: s.cats.map((c) => ({
+        ...this.chip(c.name, s.addCat === c.name), pick: () => this.setState({ addCat: c.name }),
+      })),
+      addSources: ['Cash', 'UPI · GPay', 'HDFC Regalia'].map((l) => ({
+        ...this.chip(l, s.addSrc === l), pick: () => this.setState({ addSrc: l }),
+      })),
+      keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '00', '0', '⌫'].map((k) => ({
+        label: k,
+        press: () => this.setState((st) => {
+          if (k === '⌫') return { addAmount: st.addAmount.length > 1 ? st.addAmount.slice(0, -1) : '0' };
+          const next = st.addAmount === '0' ? k.replace(/^0+$/, '0') : st.addAmount + k;
+          return { addAmount: next.slice(0, 8) };
+        }),
+      })),
+      addCta: 'Save to ' + s.addCat,
+      saveAdd: () => this.setState({ addAmount: '0', screen: 'feed' }),
+
+      budgets: budgetMeta.map(([label, spent, color], i) => {
+        const cap = s.budgets[i];
+        const pct = Math.min(100, Math.round((spent / cap) * 100));
+        const over = spent > cap;
+        return {
+          label, color: over ? '#b2622d' : color, width: pct + '%',
+          status: over ? money(spent - cap) + ' over' : money(cap - spent) + ' left',
+          ink: over ? '#b2622d' : '#56633f',
+          spent: money(spent) + ' of ' + money(cap),
+          less: () => this.setState((st) => ({ budgets: st.budgets.map((v, j) => (j === i ? Math.max(1000, v - 1000) : v)) })),
+          more: () => this.setState((st) => ({ budgets: st.budgets.map((v, j) => (j === i ? v + 1000 : v)) })),
+        };
+      }),
+
+      subs: subsList.map(([name, sub, amt, state, def]) => {
+        const on = s.subs[name] === undefined ? def : s.subs[name];
+        return {
+          name, sub, amount: money(amt) + '/mo', initial: name[0],
+          tint: on ? '#ffe1d0' : '#dcd3c4', ink: on ? '#8c491a' : '#645c50',
+          state: on ? 'Active' : 'Cancelled',
+          stateBg: on ? '#e1eecc' : '#dcd3c4', stateInk: on ? '#3d472b' : '#645c50',
+          toggle: () => this.setState((st) => ({ subs: { ...st.subs, [name]: !on } })),
+        };
+      }),
+
+      query: s.query, setQuery: (e) => this.setState({ query: e.target.value }),
+      searchFilters: ['All', 'Cards', 'UPI', 'Cash', 'Over ₹1,000'].map((l) => ({
+        ...this.chip(l, s.searchFilter === l), pick: () => this.setState({ searchFilter: l }),
+      })),
+      results: matches.map(this.row),
+      noResults: matches.length === 0,
+      resultsLabel: matches.length + (matches.length === 1 ? ' result' : ' results'),
+      resultsTotal: money(resTotal) + ' out',
+
+      tabs: tabDefs.map(([label, screen, paths]) => {
+        const on = s.screen === screen;
+        return {
+          label, icon: this.icon(paths),
+          bg: on ? 'rgba(246,160,107,0.22)' : 'transparent',
+          ink: on ? '#f6a06b' : 'rgba(245,234,216,0.55)',
+          pick: () => this.go(screen),
+        };
+      }),
+    };
+  }
+}
+
+</script>
+</body>
+</html>
